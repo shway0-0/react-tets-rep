@@ -1,8 +1,17 @@
+const userName = "jack"
+const isLoggetIn = false
+
 const App = () => {
+  const tasks = ['погладить кота', 'сделать кофе']
+
   return (
-    <div>
-      <h1>to do list</h1>
-    </div>
+    <>
+      <h1 className="eshkere">to do list</h1>
+      <p>{isLoggetIn ? `Hi, ${userName}`: 'Please log in'}</p>
+      <ul>
+        {tasks.map(task => <li>{task}</li>)}
+      </ul>
+    </>
   )
 }
 
