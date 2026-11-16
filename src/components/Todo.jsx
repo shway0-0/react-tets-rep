@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import AddTaskForm from "./AddTaskForm"
 import SearchTaskForm from "./SearchTaskForm"
 import TodoInfo from "./TodoInfo"
@@ -6,12 +6,18 @@ import TodoList from "./TodoList"
 
 const Todo = () => {
 
-    const [tasks, setTasks] = useState([
-      {id:'task-1', title: "купить мололко", isDone: false},
-      {id:'task-2', title: "погладить кота", isDone: true}
-    ])
+    const [tasks, setTasks] = useState(() => {
+      const saveTasks = localStorage.getItem('tasks')
+
+      if (saveTasks){
+        return JSON.parse(saveTasks)
+      }
+      return []
+    })
 
     const [newTaskTitle, setNewTaskTitle] = useState('')
+
+    const [searchQery, setSearchQery] = useState('')
 
     const deleteAllTasks = () => {
       const isConfirmed = confirm("Are you shure you want to delete all tasks?")
@@ -37,10 +43,6 @@ const Todo = () => {
       )
     }
 
-    const filterTasks = (text) => {
-      console.log(`поиск: ${text}`)
-    }
-
     const addTask = () => {
       if (newTaskTitle.trim().length > 0){
         const newTask = {
@@ -51,8 +53,18 @@ const Todo = () => {
 
         setTasks([...tasks, newTask])
         setNewTaskTitle('')
+        setSearchQery('')
       }
     }
+
+    useEffect(() => {
+      localStorage.setItem('tasks', JSON.stringify(tasks))
+    }, [tasks])
+
+    const clearSearchQuery = searchQery.trim().toLocaleLowerCase()
+    const filteredTasks = clearSearchQuery.length > 0 
+      ? tasks.filter(({title}) => title.toLocaleLowerCase().includes(clearSearchQuery))
+      : null
 
     return (
     <div className="todo">
@@ -63,7 +75,8 @@ const Todo = () => {
         setNewTaskTitle={setNewTaskTitle}
       />
       <SearchTaskForm 
-        onSearchInput = {filterTasks}
+        searchQery={searchQery}
+        setSearchQery={setSearchQery}
       />
       <TodoInfo 
         total={tasks.length}
@@ -72,6 +85,7 @@ const Todo = () => {
       />
       <TodoList 
         tasks={tasks}
+        filteredTasks={filteredTasks}
         onDeleteTaskButtonClick = {deleteTask}
         onTaskCompleteChange = {tjggleTaskComplete}
       />
