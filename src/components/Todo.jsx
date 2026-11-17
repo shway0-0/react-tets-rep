@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react"
+import { useState, useEffect, useRef, useCallback, useMemo } from "react"
 import AddTaskForm from "./AddTaskForm"
 import SearchTaskForm from "./SearchTaskForm"
 import TodoInfo from "./TodoInfo"
@@ -25,20 +25,20 @@ const Todo = () => {
     const firstIncompleteTaskRef = useRef(null)
     const firstIncompleteTaskId = tasks.find(({isDone}) => !isDone)?.id
 
-    const deleteAllTasks = () => {
+    const deleteAllTasks = useCallback(() => {
       const isConfirmed = confirm("Are you shure you want to delete all tasks?")
       if (isConfirmed){
         setTasks([])
       }
-    }
+    }, [])
 
-    const deleteTask = (taskId) => {
+    const deleteTask = useCallback((taskId) => {
       setTasks(
         tasks.filter(task => task.id !== taskId)
       )
-    }
+    }, [tasks])
 
-    const tjggleTaskComplete = (taskId, isDone) => {
+    const tjggleTaskComplete = useCallback((taskId, isDone) => {
       setTasks(
         tasks.map(task => {
           if (task.id === taskId){
@@ -47,9 +47,9 @@ const Todo = () => {
           return task
         })
       )
-    }
+    }, [tasks])
 
-    const addTask = () => {
+    const addTask = useCallback(() => {
       if (newTaskTitle.trim().length > 0){
         const newTask = {
           id: crypto?.randomUUID() ?? Date.now().toString(),
@@ -57,31 +57,32 @@ const Todo = () => {
           isDone: false
         }
 
-        setTasks([...tasks, newTask])
+        setTasks((prevState) => [...prevState, newTask])
         setNewTaskTitle('')
         setSearchQery('')
         newTaskInputRef.current.focus()
       }
-    }
+    }, [newTaskTitle])
 
     useEffect(() => {
       localStorage.setItem('tasks', JSON.stringify(tasks))
     }, [tasks])
 
-    const clearSearchQuery = searchQery.trim().toLocaleLowerCase()
-    const filteredTasks = clearSearchQuery.length > 0 
+  
+    const filteredTasks = useMemo(() => {
+      const clearSearchQuery = searchQery.trim().toLocaleLowerCase()
+
+      return clearSearchQuery.length > 0 
       ? tasks.filter(({title}) => title.toLocaleLowerCase().includes(clearSearchQuery))
-      : null
+      : null}, [searchQery, tasks])
 
     useEffect(() => {
       newTaskInputRef.current.focus()
     }, [])
 
-    const renderCount = useRef(0)
-
-    useEffect(() => {
-      renderCount.current++
-    })
+    const doneTasks = useMemo(() => {
+      return tasks.filter(({ isDone }) => isDone).length
+    }, [tasks])
 
     return (
     <div className="todo">
@@ -98,7 +99,7 @@ const Todo = () => {
       />
       <TodoInfo 
         total={tasks.length}
-        done={tasks.filter(({ isDone }) => isDone).length}
+        done={doneTasks}
         onDeleteAllButtonClick = {deleteAllTasks}
       />
       <Button
