@@ -4,13 +4,15 @@ const Button = (props) => {
         className = '',
         type = 'button',
         children,
-        onClick
+        onClick,
+        isDisablet
     } = props
 
     return (
         <button
             className={`button ${className}`}
             type={type}
+            disabled={isDisablet}
             onClick={onClick}
         >
             {children}
