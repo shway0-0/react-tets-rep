@@ -1,5 +1,6 @@
 import { memo, useContext } from "react"
 import { TasksContext } from "../context/TasksContext"
+import RouterLink from "./RouterLink"
 
 const TodoItem = (props) => {
     
@@ -27,11 +28,14 @@ const TodoItem = (props) => {
             onChange={(event) => tjggleTaskComplete(id, event.target.checked)}
           />
           <label
-            className="todo-item__label"
+            className="todo-item__label visually-hidden"
             htmlFor={id}
           >
             {title}
           </label>
+          <RouterLink to={`/tasks/${id}`} aria-label="Task detal page">
+            {title}
+          </RouterLink>
           <button
             className="todo-item__delete-button"
             aria-label="Delete"
