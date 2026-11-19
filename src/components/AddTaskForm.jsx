@@ -1,6 +1,6 @@
 import Field from "./Field"
 import Button from "./Button"
-import { useContext, useState } from "react"
+import { useContext } from "react"
 import { TasksContext } from "../context/TasksContext"
 
 const AddTaskForm = () => {
@@ -12,7 +12,10 @@ const AddTaskForm = () => {
       newTaskInputRef
     } = useContext(TasksContext)
 
-    const [error, setEror] = useState('')
+    const clearNewTaskTitle = newTaskTitle.trim()
+    const isNewTaskTitleEmpty = clearNewTaskTitle.length === 0
+
+    const error = isNewTaskTitleEmpty && newTaskTitle.length > 0 ? 'The task cannot be empty' : ''
 
     const onSubmit = (event) => {
       event.preventDefault()
@@ -23,15 +26,9 @@ const AddTaskForm = () => {
 
     const onInput = (event) => {
       const {value} = event.target
-      const clearValue = value.trim()
-      const hasOnlySpaced = value.length > 0 && clearValue.length === 0
 
       setNewTaskTitle(value)
-      setEror(hasOnlySpaced ? 'The task cannot be empty' : '')
     }
-
-    const clearNewTaskTitle = newTaskTitle.trim()
-    const isNewTaskTitleEmpty = clearNewTaskTitle.length === 0
 
     return (
       <form className="todo__form" onSubmit={onSubmit}>
@@ -45,7 +42,7 @@ const AddTaskForm = () => {
           ref={newTaskInputRef}
         />
         <Button
-          type='sybmit'
+          type='submit'
           isDisablet={isNewTaskTitleEmpty}
         >
           Add

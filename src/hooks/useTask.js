@@ -1,14 +1,9 @@
 import { useState, useRef, useCallback, useEffect, useMemo } from "react";
-import useTasksLocalStorage from "./useTasksLocalStorage";
+import tasksApi from "../api/tasksApi";
 
 const useTasks = () => {
 
-    const {
-        savedTasks,
-        saveTasks
-    } = useTasksLocalStorage()
-
-        const [tasks, setTasks] = useState(savedTasks ?? [])
+        const [tasks, setTasks] = useState([])
     
         const [newTaskTitle, setNewTaskTitle] = useState('')
         
@@ -19,45 +14,50 @@ const useTasks = () => {
         const deleteAllTasks = useCallback(() => {
           const isConfirmed = confirm("Are you shure you want to delete all tasks?")
           if (isConfirmed){
-            setTasks([])
+            tasksApi.deleteAll(tasks)
+                .then(() => setTasks([]))
           }
-        }, [])
+        }, [tasks])
     
         const deleteTask = useCallback((taskId) => {
-          setTasks(
-            tasks.filter(task => task.id !== taskId)
-          )
+          tasksApi.delete(taskId)
+            .then(() => {
+                setTasks(
+                    tasks.filter(task => task.id !== taskId)
+                )
+            })
         }, [tasks])
     
         const tjggleTaskComplete = useCallback((taskId, isDone) => {
-          setTasks(
-            tasks.map(task => {
-              if (task.id === taskId){
-                return {...task, isDone}
-              }
-              return task
+          tasksApi.toggleComplete(taskId, isDone)
+            .then(() => {
+                setTasks(
+                    tasks.map(task => {
+                        if (task.id === taskId){
+                            return {...task, isDone}
+                        }
+                    return task
+                    })
+                )
             })
-          )
         }, [tasks])
     
         const addTask = useCallback((title) => {
         
             const newTask = {
-              id: crypto?.randomUUID() ?? Date.now().toString(),
               title,
               isDone: false
             }
-    
-            setTasks((prevState) => [...prevState, newTask])
-            setNewTaskTitle('')
-            setSearchQery('')
-            newTaskInputRef.current.focus()
+
+            tasksApi.add(newTask)
+                .then((addedTask) => {
+                    setTasks((prevState) => [...prevState, addedTask])
+                    setNewTaskTitle('')
+                    setSearchQery('')
+                    newTaskInputRef.current.focus()
+                })
         }, [])
-    
-        useEffect(() => {
-          saveTasks(tasks)
-        }, [tasks])
-      
+
         const filteredTasks = useMemo(() => {
           const clearSearchQuery = searchQery.trim().toLocaleLowerCase()
     
@@ -67,7 +67,11 @@ const useTasks = () => {
     
         useEffect(() => {
           newTaskInputRef.current.focus()
+
+          tasksApi.getAll().then(setTasks)
         }, [])       
+
+
     
     return {
         tasks,
