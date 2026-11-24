@@ -1,16 +1,20 @@
-import Field from "./Field"
-import Button from "./Button/Button"
+import Field from "../Field/Field"
+import Button from "../Button/Button"
 import { useContext } from "react"
-import { TasksContext } from "../context/TasksContext"
+import { TasksContext } from "../../context/TasksContext"
 
-const AddTaskForm = () => {
+const AddTaskForm = (props) => {
 
     const {
       addTask,
       newTaskTitle,
       setNewTaskTitle,
-      newTaskInputRef
+      newTaskInputRef,
     } = useContext(TasksContext)
+
+    const {
+      styles,
+    } = props
 
     const clearNewTaskTitle = newTaskTitle.trim()
     const isNewTaskTitleEmpty = clearNewTaskTitle.length === 0
@@ -31,9 +35,9 @@ const AddTaskForm = () => {
     }
 
     return (
-      <form className="todo__form" onSubmit={onSubmit}>
+      <form className={styles.form} onSubmit={onSubmit}>
         <Field 
-          className='todo__field'
+          className={styles.field}
           label='New task title'
           id='new-task'
           value={newTaskTitle}

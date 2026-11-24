@@ -1,30 +1,34 @@
-import TodoItem from "./TodoItem"
+import TodoItem from "../TodoItem/TodoItem"
 import { memo, useContext } from "react"
-import { TasksContext } from "../context/TasksContext"
+import { TasksContext } from "../../context/TasksContext"
 
-const TodoList = () => {
+const TodoList = (props) => {
 
     const {
       tasks,
       filteredTasks
     } = useContext(TasksContext)
 
+    const {
+      styles,
+    } = props
+
     const hasTasks = tasks.length > 0
     const isEmptyFilteredTasks = filteredTasks?.length === 0 
 
     if (!hasTasks){
-        return <div className="todo__empty-message">There are no task yet</div>
+        return <div className={styles.emptyMessage}>There are no task yet</div>
     }
 
     if (hasTasks && isEmptyFilteredTasks){
-      return <div className="todo__empty-message">Tasks not found</div>
+      return <div className={styles.emptyMessage}>Tasks not found</div>
     }
 
     return (
-        <ul className="todo__list">
+        <ul className={styles.list}>
         {(filteredTasks ?? tasks).map((task) => (
           <TodoItem 
-            className='todo__item'
+            className={styles.item}
             key={task.id}
             id={task.id}
             title={task.title}
