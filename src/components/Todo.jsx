@@ -3,7 +3,7 @@ import AddTaskForm from "./AddTaskForm"
 import SearchTaskForm from "./SearchTaskForm"
 import TodoInfo from "./TodoInfo"
 import TodoList from "./TodoList"
-import Button from "./Button"
+import Button from "./Button/Button"
 import { TasksContext } from "../context/TasksContext"
 
 const Todo = () => { 

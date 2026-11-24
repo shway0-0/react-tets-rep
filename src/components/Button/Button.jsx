@@ -1,3 +1,5 @@
+import './button.scss'
+
 const Button = (props) => {
 
     const {
