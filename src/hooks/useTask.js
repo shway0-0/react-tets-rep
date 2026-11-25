@@ -8,6 +8,10 @@ const useTasks = () => {
         const [newTaskTitle, setNewTaskTitle] = useState('')
         
         const [searchQery, setSearchQery] = useState('')
+
+        const [disappearingTaskId, setDisappearingTaskId] = useState(null)
+
+        const [appearingTaskId, setAppearingTaskId] = useState(null)
     
         const newTaskInputRef = useRef(null)
     
@@ -22,9 +26,13 @@ const useTasks = () => {
         const deleteTask = useCallback((taskId) => {
           tasksApi.delete(taskId)
             .then(() => {
-                setTasks(
-                    tasks.filter(task => task.id !== taskId)
-                )
+                setDisappearingTaskId(taskId)
+                setTimeout(() => {
+                    setTasks(
+                        tasks.filter(task => task.id !== taskId)
+                    )
+                    setDisappearingTaskId(null)
+                }, 400);
             })
         }, [tasks])
     
@@ -55,6 +63,10 @@ const useTasks = () => {
                     setNewTaskTitle('')
                     setSearchQery('')
                     newTaskInputRef.current.focus()
+                    setAppearingTaskId(addedTask.id)
+                    setTimeout(() => {
+                        setAppearingTaskId(null)
+                    }, 400);
                 })
         }, [])
 
@@ -85,7 +97,9 @@ const useTasks = () => {
         searchQery,
         setSearchQery,
         newTaskInputRef,
-        addTask
+        addTask,
+        disappearingTaskId,
+        appearingTaskId
     }
 
 }

@@ -19,7 +19,9 @@ export const TasksProvider = (props) => {
         searchQery,
         setSearchQery,
         newTaskInputRef,
-        addTask
+        addTask,
+        disappearingTaskId,
+        appearingTaskId
     } = useTasks()
 
     const {
@@ -43,7 +45,9 @@ export const TasksProvider = (props) => {
         searchQery,
         setSearchQery,
         newTaskInputRef,
-        addTask
+        addTask,
+        disappearingTaskId,
+        appearingTaskId
       }}
     >
     {children}

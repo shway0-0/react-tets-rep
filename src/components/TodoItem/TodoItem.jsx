@@ -3,6 +3,7 @@ import { TasksContext } from "../../context/TasksContext"
 import RouterLink from "../RouterLink/RouterLink"
 import styles from './TodoItem.module.scss'
 
+
 const TodoItem = (props) => {
     
     const {
@@ -16,11 +17,21 @@ const TodoItem = (props) => {
       firstIncompleteTaskRef,
       firstIncompleteTaskId,
       deleteTask,
-      tjggleTaskComplete
+      tjggleTaskComplete,
+      disappearingTaskId,
+      appearingTaskId
     } = useContext(TasksContext)
 
     return (
-         <li className={`${styles.todoItem} ${className}`} ref={id === firstIncompleteTaskId ? firstIncompleteTaskRef : null}>
+         <li 
+          className={`
+            ${styles.todoItem} 
+            ${className} 
+            ${disappearingTaskId === id ? styles.isDisappearing : ''}
+            ${appearingTaskId === id ? styles.isAppearing : ''}
+            `} 
+          ref={id === firstIncompleteTaskId ? firstIncompleteTaskRef : null}
+         >
           <input
             className={styles.checkbox}
             id={id}
