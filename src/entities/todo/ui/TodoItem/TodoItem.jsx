@@ -2,6 +2,7 @@ import { memo, useContext } from "react"
 import { TasksContext } from "../../model/TasksContext"
 import RouterLink from "@/shared/ui/RouterLink"
 import styles from './TodoItem.module.scss'
+import { highLightCaseInsensitive } from "../../../../shared/utils/higlight"
 
 
 const TodoItem = (props) => {
@@ -19,8 +20,11 @@ const TodoItem = (props) => {
       deleteTask,
       tjggleTaskComplete,
       disappearingTaskId,
-      appearingTaskId
+      appearingTaskId,
+      searchQery
     } = useContext(TasksContext)
+
+    const hightLightTitile = highLightCaseInsensitive(title, searchQery)
 
     return (
          <li 
@@ -46,7 +50,7 @@ const TodoItem = (props) => {
             {title}
           </label>
           <RouterLink to={`/tasks/${id}`} aria-label="Task detal page">
-            {title}
+            <span dangerouslySetInnerHTML={{ __html: hightLightTitile }}/>
           </RouterLink>
           <button
             className={styles.deleteButton}
