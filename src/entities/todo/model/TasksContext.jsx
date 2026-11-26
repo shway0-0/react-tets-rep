@@ -1,4 +1,4 @@
-import { createContext } from "react";
+import { createContext, useMemo } from "react";
 import useTasks from "./useTask";
 import useIncompleteTasksScroll from "./useIncompleteTaskScroll";
 
@@ -29,14 +29,10 @@ export const TasksProvider = (props) => {
         firstIncompleteTaskId
 
         } = useIncompleteTasksScroll(tasks)
-        
-    return (
-        <TasksContext.Provider
-      value={{
+
+    const value = useMemo(() => ({
         tasks,
         filteredTasks,
-        firstIncompleteTaskRef,
-        firstIncompleteTaskId,
         deleteTask,
         deleteAllTasks,
         tjggleTaskComplete,
@@ -47,10 +43,30 @@ export const TasksProvider = (props) => {
         newTaskInputRef,
         addTask,
         disappearingTaskId,
-        appearingTaskId
-      }}
-    >
-    {children}
-    </TasksContext.Provider>
+        appearingTaskId,
+        firstIncompleteTaskRef,
+        firstIncompleteTaskId
+    }), [
+        tasks,
+        filteredTasks,
+        deleteTask,
+        deleteAllTasks,
+        tjggleTaskComplete,
+        newTaskTitle,
+        setNewTaskTitle,
+        searchQery,
+        setSearchQery,
+        newTaskInputRef,
+        addTask,
+        disappearingTaskId,
+        appearingTaskId,
+        firstIncompleteTaskRef,
+        firstIncompleteTaskId
+    ])
+        
+    return (
+        <TasksContext.Provider value={value}>
+            {children}
+        </TasksContext.Provider>
     )
 }
