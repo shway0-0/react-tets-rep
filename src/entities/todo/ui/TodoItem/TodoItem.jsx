@@ -12,6 +12,7 @@ const TodoItem = (props) => {
       id,
       title,
       isDone,
+      searchQery
     } = props
 
     const {
@@ -21,7 +22,6 @@ const TodoItem = (props) => {
       tjggleTaskComplete,
       disappearingTaskId,
       appearingTaskId,
-      searchQery
     } = useContext(TasksContext)
 
     const hightLightTitile = highLightCaseInsensitive(title, searchQery)

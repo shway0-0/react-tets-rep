@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback, useEffect, useMemo, useReducer } from "react";
+import { useState, useRef, useCallback, useEffect, useReducer } from "react";
 import tasksApi from "@/shared/api/tasksApi";
 
 const tasksReducer = (state, action) => {
@@ -31,10 +31,6 @@ const tasksReducer = (state, action) => {
 const useTasks = () => {
 
         const [tasks, dispatch] = useReducer(tasksReducer, [])
-    
-        const [newTaskTitle, setNewTaskTitle] = useState('')
-        
-        const [searchQery, setSearchQery] = useState('')
 
         const [disappearingTaskId, setDisappearingTaskId] = useState(null)
 
@@ -68,7 +64,7 @@ const useTasks = () => {
             })
         }, [])
     
-        const addTask = useCallback((title) => {
+        const addTask = useCallback((title, callbackAfterAdding) => {
         
             const newTask = {
               title,
@@ -78,8 +74,7 @@ const useTasks = () => {
             tasksApi.add(newTask)
                 .then((addedTask) => {
                     dispatch({type: 'ADD', task: addedTask})
-                    setNewTaskTitle('')
-                    setSearchQery('')
+                    callbackAfterAdding()
                     newTaskInputRef.current.focus()
                     setAppearingTaskId(addedTask.id)
                     setTimeout(() => {
@@ -88,13 +83,6 @@ const useTasks = () => {
                 })
         }, [])
 
-        const filteredTasks = useMemo(() => {
-          const clearSearchQuery = searchQery.trim().toLocaleLowerCase()
-    
-          return clearSearchQuery.length > 0 
-          ? tasks.filter(({title}) => title.toLocaleLowerCase().includes(clearSearchQuery))
-          : null}, [searchQery, tasks])
-    
         useEffect(() => {
           newTaskInputRef.current.focus()
 
@@ -105,15 +93,10 @@ const useTasks = () => {
     
     return {
         tasks,
-        filteredTasks,
         deleteTask,
         deleteAllTasks,
         tjggleTaskComplete,
 
-        newTaskTitle,
-        setNewTaskTitle,
-        searchQery,
-        setSearchQery,
         newTaskInputRef,
         addTask,
         disappearingTaskId,

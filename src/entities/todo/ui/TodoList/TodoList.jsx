@@ -1,17 +1,25 @@
 import TodoItem from "../TodoItem/TodoItem"
-import { memo, useContext } from "react"
+import { memo, useContext, useMemo } from "react"
 import { TasksContext } from "../../model/TasksContext"
+import { SearchContext } from "../../model/SearchContext"
 
 const TodoList = (props) => {
 
-    const {
-      tasks,
-      filteredTasks
-    } = useContext(TasksContext)
+    const { tasks } = useContext(TasksContext)
+    const { searchQery } = useContext(SearchContext)
 
     const {
       styles,
     } = props
+
+    const filteredTasks = useMemo(() => {
+      const query = searchQery.trim().toLocaleLowerCase()
+      if (!query) {
+        return null
+      }
+      return tasks.filter(({ title }) =>
+        title.toLocaleLowerCase().includes(query))
+    }, [tasks, searchQery])
 
     const hasTasks = tasks.length > 0
     const isEmptyFilteredTasks = filteredTasks?.length === 0 
@@ -33,6 +41,7 @@ const TodoList = (props) => {
             id={task.id}
             title={task.title}
             isDone={task.isDone}
+            searchQery={searchQery}
           />
         ))}
       </ul>

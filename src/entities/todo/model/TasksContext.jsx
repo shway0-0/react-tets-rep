@@ -10,14 +10,9 @@ export const TasksProvider = (props) => {
 
     const {
         tasks,
-        filteredTasks,
         deleteTask,
         deleteAllTasks,
         tjggleTaskComplete,
-        newTaskTitle,
-        setNewTaskTitle,
-        searchQery,
-        setSearchQery,
         newTaskInputRef,
         addTask,
         disappearingTaskId,
@@ -32,14 +27,9 @@ export const TasksProvider = (props) => {
 
     const value = useMemo(() => ({
         tasks,
-        filteredTasks,
         deleteTask,
         deleteAllTasks,
         tjggleTaskComplete,
-        newTaskTitle,
-        setNewTaskTitle,
-        searchQery,
-        setSearchQery,
         newTaskInputRef,
         addTask,
         disappearingTaskId,
@@ -48,14 +38,9 @@ export const TasksProvider = (props) => {
         firstIncompleteTaskId
     }), [
         tasks,
-        filteredTasks,
         deleteTask,
         deleteAllTasks,
         tjggleTaskComplete,
-        newTaskTitle,
-        setNewTaskTitle,
-        searchQery,
-        setSearchQery,
         newTaskInputRef,
         addTask,
         disappearingTaskId,

@@ -1,20 +1,20 @@
 import Field from "@/shared/ui/Field"
 import Button from "@/shared/ui/Button"
-import { useContext } from "react"
+import { useContext, useState } from "react"
 import { TasksContext } from "@/entities"
 
 const AddTaskForm = (props) => {
 
     const {
       addTask,
-      newTaskTitle,
-      setNewTaskTitle,
       newTaskInputRef,
     } = useContext(TasksContext)
 
     const {
       styles,
     } = props
+
+    const [newTaskTitle, setNewTaskTitle] = useState('')
 
     const clearNewTaskTitle = newTaskTitle.trim()
     const isNewTaskTitleEmpty = clearNewTaskTitle.length === 0
@@ -24,7 +24,11 @@ const AddTaskForm = (props) => {
     const onSubmit = (event) => {
       event.preventDefault()
       if (!isNewTaskTitleEmpty){
-        addTask(clearNewTaskTitle)
+        addTask(clearNewTaskTitle, 
+          () => {
+            setNewTaskTitle('')
+          }
+        )
       }
     }
 

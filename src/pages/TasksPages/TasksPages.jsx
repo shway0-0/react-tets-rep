@@ -1,11 +1,14 @@
 import Todo from "@/widgets/Todo"
 import { TasksProvider } from "@/entities"
+import { SearchProvider } from "../../entities/todo/model/SearchContext"
 
 
 const TasksPages = () => {
     return (
         <TasksProvider>
-            <Todo />
+            <SearchProvider>
+                <Todo />
+            </SearchProvider>
         </TasksProvider>
 
     )

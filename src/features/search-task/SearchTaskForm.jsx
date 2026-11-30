@@ -1,13 +1,13 @@
 import { useContext } from "react"
 import Field from "@/shared/ui/Field"
-import { TasksContext } from "@/entities"
+import { SearchContext } from "@/entities"
 
 const SearchTaskForm = (props) => {
 
     const {
       searchQery,
       setSearchQery
-    } = useContext(TasksContext)
+    } = useContext(SearchContext)
 
     const {
       styles,
