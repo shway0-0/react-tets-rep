@@ -4,7 +4,7 @@ const headers = {
     'Content-Type': 'application/json',        
 }
 
-const tasksApi = {
+const serverAPI = {
     getAll: () => {
        return  fetch(URL).then((response) => response.json())
     },
@@ -30,7 +30,7 @@ const tasksApi = {
 
     deleteAll: (tasks) => {
         return Promise.all(
-                tasks.map(({id}) => tasksApi.delete(id))
+                tasks.map(({id}) => serverAPI.delete(id))
             )
     },
 
@@ -44,4 +44,4 @@ const tasksApi = {
 
 }
 
-export default tasksApi
+export default serverAPI

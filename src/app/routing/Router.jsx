@@ -1,4 +1,11 @@
 import { useEffect, useState } from "react"
+import { BASE_URl } from "../../shared/constants"
+
+const getCurrentPath = () => {
+    const pathName = window.location.pathname
+
+    return pathName.startsWith(BASE_URl) ? pathName.slice(BASE_URl.length - 1) || '/' : pathName
+}
 
 const matchPath = (path, route) => {
     const pathParths = path.split('/')
@@ -23,11 +30,11 @@ const matchPath = (path, route) => {
 }
 
 const useRout = () => {
-    const [path, setPath] = useState(window.location.pathname)
+    const [path, setPath] = useState(getCurrentPath())
 
     useEffect(() => {
         const onLocationChange = () => {
-            setPath(window.location.pathname)
+            setPath(getCurrentPath())
         }
 
         window.addEventListener('popstate', onLocationChange)

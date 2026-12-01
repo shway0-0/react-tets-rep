@@ -1,12 +1,23 @@
-# React + Vite
+# To Do List
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Менеджер задач на React 19. На главной странице можно вести список, искать задачи по названию и следить за прогрессом. У каждой задачи есть свой адрес: по нему открывается карточка с названием и статусом.
 
-Currently, two official plugins are available:
+В режиме разработки приложение работает с REST API на JSON Server. Для статической сборки предусмотрено хранение в `localStorage`. Обе реализации предоставляют один асинхронный интерфейс, поэтому форма, список и счётчик используют одну и ту же логику в обоих режимах.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+**Стек:** JavaScript, React 19, Vite 7, SCSS Modules, JSON Server.
 
-## Expanding the ESLint configuration
+## Что попробовать
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. Добавьте задачу «Подготовить демо». После сохранения поле очищается и снова получает фокус, так что можно сразу ввести следующую задачу.
+2. Введите «ДЕМО» в поле поиска. В списке останутся совпадения, а найденный фрагмент названия будет подсвечен. Счётчик `Done … from …` по-прежнему показывает прогресс по всему списку.
+3. Отметьте задачу выполненной и нажмите на её название. На странице `/tasks/:id` появятся название и текущий статус. Обновите страницу, чтобы проверить загрузку по прямой ссылке.
+4. Вернитесь назад и нажмите `Show first incomplete task`, чтобы прокрутить список к первой незавершённой задаче. Отдельную задачу можно удалить крестиком, а очистку всего списка нужно подтвердить.
+
+## Как устроен проект
+
+| Решение | Как оно работает |
+| --- | --- |
+| Изменение списка | Форма передаёт название в хук `useTasks`. После ответа API хук отправляет действие `ADD` с сохранённой задачей в `useReducer`. Список и счётчик получают обновлённые данные через `TasksContext`. [Хук и редьюсер](./src/entities/todo/model/useTask.js) |
+| Поиск | Текст запроса хранится в отдельном `SearchContext`. Список фильтрует уже загруженные задачи по подстроке без учёта регистра. При вводе запроса обращения к серверу не требуются. [Фильтрация списка](./src/entities/todo/ui/TodoList/TodoList.jsx) |
+| Навигация | При клике на название задачи `RouterLink` обновляет историю через `pushState` и отправляет событие `popstate`. Роутер сопоставляет URL с шаблоном `/tasks/:id` и передаёт `id` странице. Кнопки браузера «Назад» и «Вперёд» используют тот же обработчик. [RouterLink](./src/shared/ui/RouterLink/RouterLink.jsx) · [Router](./src/app/routing/Router.jsx) |
+| Хранение данных | Модуль `shared/api` выбирает реализацию при сборке. Например, при переключении статуса серверная версия отправляет `PATCH /tasks/:id`, а локальная обновляет запись в массиве под ключом `tasks`. [Выбор API](./src/shared/api/index.js) · [Серверная реализация](./src/shared/api/server.js) · [Локальная реализация](./src/shared/api/lockal.js) |

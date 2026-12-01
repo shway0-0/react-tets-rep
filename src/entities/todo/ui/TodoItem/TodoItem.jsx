@@ -49,7 +49,7 @@ const TodoItem = (props) => {
           >
             {title}
           </label>
-          <RouterLink to={`/tasks/${id}`} aria-label="Task detal page">
+          <RouterLink to={`tasks/${id}`} aria-label="Task detal page">
             <span dangerouslySetInnerHTML={{ __html: hightLightTitile }}/>
           </RouterLink>
           <button

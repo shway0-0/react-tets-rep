@@ -1,3 +1,5 @@
+import { BASE_URl } from "../../constants"
+
 const RouterLink = (props) => {
     const {
         to,
@@ -12,7 +14,7 @@ const RouterLink = (props) => {
     }
 
     return (
-        <a href={to} onClick={hadleClick} {...rest}>
+        <a href={`${BASE_URl}${to}`} onClick={hadleClick} {...rest}>
             {children}
         </a>
     )

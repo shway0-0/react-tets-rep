@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import tasksApi from "@/shared/api/tasksApi"
+import tasksApi from "../../shared/api"
 
 const TaskPages = (props) => {
     const {params} = props

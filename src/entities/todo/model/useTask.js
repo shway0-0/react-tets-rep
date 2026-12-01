@@ -1,5 +1,5 @@
 import { useState, useRef, useCallback, useEffect, useReducer } from "react";
-import tasksApi from "@/shared/api/tasksApi";
+import tasksApi from "../../../shared/api";
 
 const tasksReducer = (state, action) => {
     switch(action.type){
